@@ -1,0 +1,26 @@
+# Root workspace hygiene
+.env
+.env.*
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Node / Expo
+node_modules/
+.expo/
+dist/
+web-build/
+
+# Project-specific generated files
+MelodyMind-Backend/temp/
+MelodyMind-Frontend/node_modules/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
