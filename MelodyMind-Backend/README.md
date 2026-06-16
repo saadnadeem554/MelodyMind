@@ -19,27 +19,6 @@ AI-powered music recommendation backend with emotional understanding. Built with
 - **Embeddings**: Nomic text embeddings (768-dim)
 - **Speech**: GROQ Whisper (STT), PlayAI/Google TTS
 
-## Project Structure
-
-```
-MelodyMind-Backend/
-├── app/
-│   ├── main.py              # FastAPI application entry
-│   ├── config.py            # Environment configuration
-│   ├── database.py          # SQLAlchemy async setup
-│   ├── models/              # Database models (ORM)
-│   ├── schemas/             # Pydantic request/response schemas
-│   ├── routes/              # API endpoints
-│   ├── services/            # Business logic services
-│   ├── agents/              # LangChain agent implementations
-│   ├── prompts/             # YAML prompt templates
-│   └── utils/               # Utilities (logging, auth, etc.)
-├── alembic/                 # Database migrations
-├── scripts/                 # One-time scripts (e.g., Pinecone migration)
-├── requirements.txt
-├── .env.example
-└── README.md
-```
 
 ## Setup
 
@@ -105,62 +84,26 @@ See `.env.example` for all required environment variables. Key configurations:
 - `GET /api/health/ready` - Readiness check (includes DB)
 - `GET /api/health/live` - Liveness probe
 
-### Authentication (to be implemented)
+### Authentication 
 - `POST /api/auth/register` - User registration
 - `POST /api/auth/login` - User login
 - `POST /api/auth/google` - Google OAuth
 - `POST /api/auth/refresh` - Refresh access token
 
-### Chat (to be implemented)
+### Chat 
 - `GET /api/chats` - List user's chats
 - `POST /api/chats` - Create new chat
 - `GET /api/chats/{id}` - Get chat with messages
 - `POST /api/chats/{id}/message` - Send message
 
-### Voice (to be implemented)
+### Voice 
 - `POST /api/voice/session/start` - Start voice session
 - `POST /api/voice/session/{id}/message` - Send voice message
 - `POST /api/voice/session/{id}/end` - End session
 
-### Spotify (to be implemented)
+### Spotify 
 - `GET /api/spotify/connect` - Get OAuth URL
 - `GET /api/spotify/callback` - OAuth callback
 - `POST /api/spotify/export` - Export playlist
 
-## Database Migrations
 
-Generate a new migration after model changes:
-```bash
-alembic revision --autogenerate -m "Description of changes"
-```
-
-Apply migrations:
-```bash
-alembic upgrade head
-```
-
-Rollback last migration:
-```bash
-alembic downgrade -1
-```
-
-## Development
-
-### Code Style
-- Use type hints throughout
-- Follow PEP 8 conventions
-- No emojis in code comments
-- All configuration via environment variables
-
-### Logging
-Structured logging with correlation IDs is configured. Use:
-```python
-from app.utils.logger import get_logger
-
-logger = get_logger(__name__)
-logger.info("Message", extra_field="value")
-```
-
-## License
-
-Private - All rights reserved
