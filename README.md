@@ -266,20 +266,6 @@ Representative endpoint groups:
 - `POST /api/stems/separate`, `GET /api/stems/status/{job_id}`, `GET /api/stems/download/{job_id}/{stem_type}`
 - `POST /api/search`
 
-## Security And Publish Readiness
-
-I reviewed the workspace for publish-time issues and found these relevant items:
-
-- No real `.env` files are present in the workspace root or app folders.
-- Backend secrets are already represented as placeholders in `MelodyMind-Backend/.env.example`.
-- Frontend hard-coded callback/tunnel values and Spotify client IDs were replaced with environment-based placeholders.
-- A debug print in the backend Spotify auth route was removed.
-
-Before publishing this root workspace publicly, also check the following manually:
-
-- Remove or intentionally convert the nested `MelodyMind-Backend/.git` and `MelodyMind-Frontend/.git` directories. If you initialize a new Git repo at the root without doing this, Git may treat them as embedded repositories.
-- Reconfirm that your deployed backend URL, OAuth redirect URIs, and developer-dashboard settings match the environment values you plan to share.
-- Review any future screenshots, assets, or documentation you add for personal information or private infrastructure details.
 
 ## Known Operational Dependencies
 
@@ -293,18 +279,7 @@ Before publishing this root workspace publicly, also check the following manuall
 - FFmpeg available on PATH for video-to-audio extraction
 - Sufficient CPU/GPU/RAM for Demucs-based stem separation
 
-## Current State Of The Codebase
 
-This repo is beyond mockup stage. The frontend and backend are integrated in several important areas:
-
-- Auth tokens are persisted and refreshed.
-- Chat history is stored server-side.
-- Image upload and image-based recommendation flows are implemented.
-- Voice transcription and DJ sessions are wired end-to-end.
-- Spotify export and playback APIs are integrated.
-- Stem separation is implemented with background-job polling.
-
-There are still productization tasks you may want before a final public release, such as stronger automated test coverage, deployment guides per environment, and a root-level CI workflow.
 
 ## License
 
